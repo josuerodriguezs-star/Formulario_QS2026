@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Proyectos e Innovación QS 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="family">
+    
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --anahuac-orange: #ff5000; /* Naranja institucional Anáhuac Online */
+            --border-color: #2d2d2d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Enlace al Flyer Informativo */
+        .flyer-banner {
+            background: rgba(255, 80, 0, 0.1);
+            border: 1px dashed var(--anahuac-orange);
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .flyer-banner a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .flyer-banner a:hover {
+            color: var(--anahuac-orange);
+        }
+
+        /* Estilos del Formulario */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background: #161616;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--anahuac-orange);
+            background: #1a1a1a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='white'><path d='M0 0l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+
+        /* Botón de Envío Principal */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--anahuac-orange);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit:disabled {
+            background: #333;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* Notificaciones de estado */
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+        }
+        .alert-success { background: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
+        .alert-error { background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid #e74c3c; }
+
+        /* Footer y Botón de WhatsApp Pequeño */
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Premios QS 2026</h1>
+        <div class="subtitle">Registro de proyectos y evidencias de innovación universitaria</div>
+    </header>
+
+    <div class="flyer-banner">
+        <a href="https://drive.google.com/file/d/1uyWZrK3L0abcUC7Gh2E9xh9ZAAY_LN9J/view" target="_blank">
+            📄 Consultar Flyer de Tipos de Investigación Aceptada →
+        </a>
+    </div>
+
+    <form id="qsForm">
+        <div class="form-group">
+            <label for="nombre">Nombre Completo del Responsable</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Dr. Juan Pérez">
+        </div>
+
+        <div class="form-group">
+            <label for="correo">Correo Institucional</label>
+            <input type="email" id="correo" name="correo" required placeholder="ejemplo@anahuac.mx">
+        </div>
+
+        <div class="form-group">
+            <label for="area">Área Universitaria</label>
+            <input type="text" id="area" name="area" required placeholder="Ej. Ingeniería, Diseño, Posgrados">
+        </div>
+
+        <div class="form-group">
+            <label for="propuesta">Resumen de la Innovación</label>
+            <textarea id="propuesta" name="propuesta" required placeholder="Describe brevemente la propuesta central del proyecto..."></textarea>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="madurez">Antigüedad del Proyecto</label>
+                <select id="madurez" name="madurez" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="Emergente">Emergente (Fase inicial / piloto)</option>
+                    <option value="Maduro">Maduro (Consolidado con resultados)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="replicable">¿Es escalable o replicable?</label>
+                <select id="replicable" name="replicable" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="Sí">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="equipo">Integrantes del Equipo (Máx 3)</label>
+            <input type="text" id="equipo" name="equipo" placeholder="Nombres separados por comas">
+        </div>
+
+        <div class="form-group">
+            <label for="claridadDesafio">Claridad del Desafío Educativo</label>
+            <textarea id="claridadDesafio" name="claridadDesafio" required placeholder="¿Qué problema educativo o institucional resuelve directamente este proyecto?"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="evidencia">Evidencia de Impacto (30% de la nota)</label>
+            <textarea id="evidencia" name="evidencia" required placeholder="Detalla indicadores cuantitativos o cualitativos logrados..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="categoriaQs">Categoría Oficial QS</label>
+            <select id="categoriaQs" name="categoriaQs" required>
+                <option value="" disabled selected>Selecciona la categoría</option>
+                <option value="Innovación en Aprendizaje Virtual">Innovación en Aprendizaje Virtual</option>
+                <option value="Sostenibilidad Educativa">Sostenibilidad Educativa</option>
+                <option value="Ciencias de la Vida y Medicina">Ciencias de la Vida y Medicina</option>
+                <option value="Ciencias Naturales">Ciencias Naturales</option>
+                <option value="Artes y Humanidades">Artes y Humanidades</option>
+                <option value="Ingeniería y Tecnología">Ingeniería y Tecnología</option>
+                <option value="Ciencias Sociales y Administración">Ciencias Sociales y Administración</option>
+                <option value="Empleabilidad de Graduados">Empleabilidad de Graduados</option>
+                <option value="Presencia Global / Internacionalización">Presencia Global / Internacionalización</option>
+                <option value="Inclusión y Diversidad">Inclusión y Diversidad</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="linkDriveCompartido">Enlace de Carpeta Google Drive</label>
+            <input type="url" id="linkDriveCompartido" name="linkDriveCompartido" required placeholder="https://drive.google.com/drive/folders/...">
+        </div>
+
+        <div class="form-group">
+            <label for="descripcionCarpetaDrive">Descripción del Contenido de la Carpeta</label>
+            <textarea id="descripcionCarpetaDrive" name="descripcionCarpetaDrive" required placeholder="¿Qué documentos anexas en la carpeta? (Métricas, fotos, papers, etc.)"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Enviar Registro de Propuesta</button>
+    </form>
+
+    <div id="successAlert" class="alert alert-success">¡Propuesta registrada con éxito en el sistema!</div>
+    <div id="errorAlert" class="alert alert-error">Hubo un problema al procesar el envío. Revisa tu conexión.</div>
+
+    <footer>
+        <div class="footer-text">Anáhuac Online © 2026</div>
+        <a href="https://wa.me/525615289369?text=Hola,%20tengo%20una%20duda%20para%20hacer%20la%20submisión%20de%20mi%20proyecto%20QS" 
+           target="_blank" 
+           class="btn-whatsapp">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.588-1.379-.653-.185-.065-.32-.097-.455.097-.135.198-.523.653-.64.789-.118.136-.237.153-.439.052-.202-.101-.852-.314-1.623-.402-1.003-.09-1.675-.815-1.873-1.154-.198-.339-.021-.523.149-.693.153-.153.339-.395.508-.593.169-.198.226-.339.339-.565.113-.226.056-.424-.028-.593-.085-.169-.714-1.722-.979-2.356-.259-.622-.523-.538-.715-.547-.184-.009-.395-.01-.605-.011a1.14 1.14 0 0 0-.828.386c-.284.314-1.082 1.058-1.082 2.58 0 1.522 1.107 2.992 1.261 3.197.154.204 2.174 3.32 5.271 4.656.737.318 1.311.508 1.758.65.742.235 1.417.202 1.95.122.594-.09 1.194-.487 1.364-1.058.17-.571.17-1.058.12-1.154-.05-.096-.184-.153-.385-.254z"/>
+            </svg>
+            ¿Dudas? WhatsApp
+        </a>
+    </footer>
+</div>
+
+<script>
+    // URL definitiva de tu Google Apps Script de Producción
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby7Y4BIaMQgqeYQUodMgp8lltM9AzJX2utH0WS73QU6p8lpv9fHnkmF_Z80HPVze2IX/exec";
+
+    document.getElementById('qsForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Detener recarga de la página
+
+        const submitBtn = document.getElementById('submitBtn');
+        const successAlert = document.getElementById('successAlert');
+        const errorAlert = document.getElementById('errorAlert');
+
+        // Bloquear botón y ocultar alertas previas
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Enviando registro...";
+        successAlert.style.display = "none";
+        errorAlert.style.display = "none";
+
+        // Mapear los campos del formulario a un objeto JSON puro
+        const formData = {
+            nombre: document.getElementById('nombre').value,
+            correo: document.getElementById('correo').value,
+            area: document.getElementById('area').value,
+            propuesta: document.getElementById('propuesta').value,
+            madurez: document.getElementById('madurez').value,
+            replicable: document.getElementById('replicable').value,
+            equipo: document.getElementById('equipo').value,
+            claridadDesafio: document.getElementById('claridadDesafio').value,
+            evidencia: document.getElementById('evidencia').value,
+            categoriaQs: document.getElementById('categoriaQs').value,
+            linkDriveCompartido: document.getElementById('linkDriveCompartido').value,
+            descripcionCarpetaDrive: document.getElementById('descripcionCarpetaDrive').value
+        };
+
+        // Envío por fetch utilizando el método POST nativo
+        fetch(WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors', // Evita bloqueos por políticas estrictas de CORS del navegador
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            // Como usamos 'no-cors', Google siempre resuelve el flujo de forma opaca
+            successAlert.style.display = "block";
+            document.getElementById('qsForm').reset(); // Limpiar formulario
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            errorAlert.style.display = "block";
+        })
+        .finally(() => {
+            // Reactivar el botón de control de envío
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Enviar Registro de Propuesta";
+        });
+    });
+</script>
+
+</body>
+</html>
